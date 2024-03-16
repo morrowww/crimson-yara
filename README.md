@@ -10,3 +10,12 @@
 
 ## Quick Start
 
+```bash
+python3 crimson_yara.py
+python3 crimson_yara.py --ui --port 8447
+python3 -m unittest -v
+```
+
+## License
+
+MIT

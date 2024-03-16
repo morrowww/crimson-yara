@@ -142,5 +142,39 @@ def serve_ui(report: Dict[str, object], port: int) -> None:
                 self.end_headers()
                 self.wfile.write(payload)
                 return
+            super().do_GET()
 
-# CLI & HUD integration pending
+    print(f"\033[38;2;217;38;75m[CRIMSON-YARA] Threat Rule Workbench live at http://127.0.0.1:{port}\033[0m")
+    with socketserver.TCPServer(("127.0.0.1", port), Handler) as httpd:
+        httpd.serve_forever()
+
+
+def main(argv: Optional[List[str]] = None) -> int:
+    parser = argparse.ArgumentParser(description="Crimson-YARA — Threat Rule Compiler & Hex-Wildcard Scanner")
+    parser.add_argument("path", nargs="?", help="Optional file to scan")
+    parser.add_argument("--ui", action="store_true")
+    parser.add_argument("--port", type=int, default=8447)
+    parser.add_argument("--json", action="store_true")
+    args = parser.parse_args(argv)
+
+    if args.path:
+        with open(args.path, "rb") as f:
+            hits = CrimsonYaraEngine().scan_bytes(f.read(), target=os.path.basename(args.path))
+        rep = {"rules_loaded": len(DEFAULT_RULES), "samples_scanned": 1, "matches": [asdict(h) for h in hits]}
+    else:
+        rep = run_demo_scan()
+
+    if args.ui:
+        serve_ui(rep, args.port)
+    elif args.json:
+        print(json.dumps(rep, indent=2))
+    else:
+        print("\033[38;2;217;38;75mCRIMSON-YARA v1.0 // HEX-WILDCARD & SIGNATURE THREAT ENGINE\033[0m")
+        print(f"Rules: {rep['rules_loaded']} | Scanned: {rep['samples_scanned']} | Matches: {len(rep['matches'])}")
+        for m in rep["matches"]:
+            print(f"  [{m['severity']:8s}] {m['rule_name']} on {m['target']} -> {m['matched_patterns']} @ {m['offsets']}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
