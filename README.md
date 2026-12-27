@@ -16,6 +16,17 @@ python3 crimson_yara.py --ui --port 8447
 python3 -m unittest -v
 ```
 
+## Version History
+
+| Version | Date | Highlights & Feature Additions |
+| :--- | :--- | :--- |
+| **`v1.3.0`** | `2026-03` | Refined obsidian/burgundy Web Workbench contrast, responsive match offset inspector, and complete documentation. |
+| **`v1.2.0`** | `2025-01` | Added built-in synthetic threat-hunting payloads (`--demo`) and structured `--json` scan output for pipeline integration. |
+| **`v1.0.0`** | `2024-03` | First stable release: interactive burgundy Web Workbench (`--serve`), boolean rule conditions, and full `unittest` suite. |
+| **`v0.7.0`** | `2023-06` | Implemented multi-indicator boolean condition evaluation (`all of them`, `any of them`, `N of`). |
+| **`v0.4.0`** | `2022-09` | Added pure-Python hex byte-sequence compiler supporting `??` wildcard nibbles/bytes. |
+| **`v0.1.0`** | `2022-02` | Initial YARA-style rule lexer and ASCII/UTF-8 string signature scanner. |
+
 ## License
 
 MIT
